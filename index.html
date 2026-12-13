@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.K. Marriage Hall</title>
+<meta name="claude:search" content="Single-page website for S.K. Marriage Hall, a wedding and function venue in Thakurganj, Lucknow. Visitors see the hall, its events, capacity of up to 400 guests, starting price, halls and facilities, a photo gallery of the real hall, Google rating, location and hours, and send a booking inquiry by WhatsApp or phone. Deep maroon and marigold Indian wedding look with a photo of the decorated hall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#1a0609);--ink:light-dark(#2a0a10,#fbeee6);--mute:light-dark(#6d4a50,#cfb3b6);
+--mar:#6b0f1a;--mar2:#4a0811;--gold:#f4a300;--gold2:#ffcd4d;--panel:light-dark(#ffffff,#2a0c12);--line:light-dark(#ecd9c9,#4a1c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+.todo{display:inline-block;background:#fff1c9;color:#6a4500;border:1px dashed #c98a00;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.gold{background:var(--gold);color:#2a0a10}.gold:hover{background:var(--gold2)}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+.wa{background:#1f9e55;color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--mar2);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font-family:"Yeseva One",serif;font-size:22px;text-decoration:none;color:var(--gold2);flex:none}
+.links{display:flex;gap:18px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;opacity:.9;font-weight:600;font-size:15px;padding:10px 0}
+.links a:hover{opacity:1;color:var(--gold2)}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:760px){.links{display:none}nav .wrap{justify-content:space-between}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#2a0610,var(--mar) 70%);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6vw,64px);color:#fff}
+.hero .sub{font-size:19px;opacity:.92;margin-bottom:22px}
+.hero .txt{padding-bottom:clamp(36px,5vw,72px)}
+.rate{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:700}
+.stars{color:var(--gold2);letter-spacing:2px;font-size:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ghost{color:#fff}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;opacity:.9}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+
+.hp{margin:0 0 clamp(28px,4vw,56px);border-radius:22px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hp img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;font-weight:700}
+.ev svg{width:34px;height:34px;flex:none}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+
+/* halls */
+.halls{background:var(--mar);color:#fff}
+.halls .lead{color:#f3d5d8}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
+.hcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:24px}
+.hcard dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:16px 0 0}
+.hcard dt{opacity:.8}.hcard dd{margin:0;text-align:end}
+
+/* facilities */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.fac{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+.fac svg{width:48px;height:48px;flex:none}.fac h3{margin:0 0 4px}.fac p{margin:0;color:var(--mute)}
+
+/* gallery */
+.gal{background:var(--mar2);color:#fff}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:24px}
+.strip figure{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0}
+.strip figure>div{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#2a0610}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{margin-top:8px;font-size:15px;opacity:.85}
+.gnav{display:flex;gap:10px;margin-top:14px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold2);font-size:20px;cursor:pointer}
+
+/* reviews */
+.rev .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.big{font-family:"Yeseva One",serif;font-size:clamp(72px,11vw,120px);line-height:1;color:var(--mar)}
+:root[data-theme=dark] .big{color:var(--gold2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--gold2)}}
+blockquote{margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-size:19px;font-family:"Yeseva One",serif}
+blockquote cite{display:block;font:600 14px Mulish,sans-serif;color:var(--mute);margin-top:6px;font-style:normal}
+@media(max-width:760px){.rev .wrap{grid-template-columns:1fr}}
+
+/* visit + book */
+.book{background:linear-gradient(180deg,var(--mar),#2a0610);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:18px 0 22px}
+.visit dt{color:var(--gold2);font-weight:800}.visit dd{margin:0}
+form{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form h3{grid-column:1/-1;margin:0;color:var(--mar)}
+:root[data-theme=dark] form h3{color:var(--gold2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) form h3{color:var(--gold2)}}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Mulish,sans-serif;padding:12px 14px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+#out{grid-column:1/-1;display:none;background:#eaf8ef;color:#0f4a28;border-radius:12px;padding:16px}
+#out pre{white-space:pre-wrap;font:15px/1.5 Mulish,sans-serif;margin:8px 0 12px}
+#out .row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.book .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+footer{background:#16040a;color:#e9cfd3;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.draft{background:#fff1c9;color:#5a3a00;text-align:center;font-size:14px;padding:8px 16px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">S.K. Marriage Hall</a>
+  <div class="links"><a href="#about">About</a><a href="#halls">Halls</a><a href="#facilities">Facilities</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Location</a></div>
+  <a class="btn gold" href="#book">Book a date</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <div class="rate"><span class="stars" aria-hidden="true">★★★★☆</span> 4.0 on Google · 45 reviews</div>
+    <h1>Celebrate your big day at S.K. Marriage Hall</h1>
+    <p class="sub">A family wedding venue in Thakurganj, Lucknow, for shaadi, tilak, engagement, reception and every kind of ceremony.</p>
+    <div class="ctas">
+      <a class="btn gold" href="#book">Check availability</a>
+      <a class="btn ghost" href="tel:+917084975432">Call 70849 75432</a>
+    </div>
+    <div class="facts"><span>Up to 400 guests</span><span>From ₹12,000</span><span>Open daily 9 AM – 9 PM</span><span>Near Gaughat Pumping Station, Thakurganj, Lucknow</span></div>
+  </div>
+  <figure class="hp"><img src="img/hall.jpg" alt="Inside S.K. Marriage Hall: decorated stage with flower arch and rows of chairs" width="1100" height="825"></figure>
+</div></header>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>One hall, every family celebration</h2>
+    <p class="lead">S.K. Marriage Hall in Thakurganj, Lucknow, is suitable for every kind of wedding event, from small family ceremonies to big celebrations of up to 400 guests. Guests call it a great place for family functions, at a budget that suits most families.</p>
+    <p>Tell us your date and guest count and we will share availability, packages and decoration options on call or WhatsApp.</p>
+    <p>Bookings start at ₹12,000, with power backup, guest rooms and parking at the hall.</p>
+  </div>
+  <div class="events" id="events"></div>
+</div></section>
+
+<section class="band halls" id="halls"><div class="wrap">
+  <h2>Halls and capacity</h2>
+  <p class="lead">One hall for small and big wedding functions of up to 400 guests. Prices start at ₹12,000; call or WhatsApp us for a quote for your date.</p>
+  <div class="hgrid" id="hgrid"></div>
+</div></section>
+
+<section class="band" id="facilities"><div class="wrap">
+  <h2>Facilities</h2>
+  <p class="lead">Everything your family and guests need on the day.</p>
+  <div class="fgrid" id="fgrid"></div>
+</div></section>
+
+<section class="band gal" id="gallery"><div class="wrap">
+  <h2>Gallery</h2>
+  <p class="lead" style="color:#f3d5d8">The stage, hall, dining and entrance at S.K. Marriage Hall.</p>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
+  <div class="gnav"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+</div></section>
+
+<section class="band rev" id="reviews"><div class="wrap">
+  <div>
+    <div class="big">4.0</div>
+    <div class="stars" style="color:var(--gold)" aria-hidden="true">★★★★☆</div>
+    <p style="margin-top:8px;font-weight:700">From 45 Google reviews</p>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=S.K.+Marriage+Hall+Ahmadganj+Thakurganj+Lucknow">Read all reviews on Google</a>
+  </div>
+  <div>
+    <blockquote>“Great place for any family functions.”<cite>Google review</cite></blockquote>
+    <blockquote>“Minimum budget hall.”<cite>Google review</cite></blockquote>
+    <blockquote>“Suitable for marriage, tilak, engagement and any kind of ceremony.”<cite>S.K. Marriage Hall on Google</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="band book" id="visit"><div class="wrap">
+  <div class="visit">
+    <h2>Visit or call us</h2>
+    <dl>
+      <dt>Address</dt><dd>453/284 Ahmadganj, Thakurganj, Lucknow, Uttar Pradesh 226003</dd>
+      <dt>Phone</dt><dd><a href="tel:+917084975432">+91 70849 75432</a><br><a href="tel:+919670950684">+91 96709 50684</a></dd>
+      <dt>Hours</dt><dd>Every day, 9 AM – 9 PM</dd>
+      <dt>Landmark</dt><dd>Near Gaughat Pumping Station</dd>
+    </dl>
+    <div class="ctas">
+      <a class="btn gold" href="https://www.google.com/maps/search/?api=1&query=S.K.+Marriage+Hall+Ahmadganj+Thakurganj+Lucknow">Get directions</a>
+      <a class="btn wa" href="https://wa.me/917084975432">WhatsApp us</a>
+    </div>
+  </div>
+  <form id="book" novalidate>
+    <h3>Booking inquiry</h3>
+    <label>Your name<input id="f-name" required autocomplete="name"></label>
+    <label>Phone<input id="f-phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+    <label>Event<select id="f-event"><option>Wedding</option><option>Reception</option><option>Tilak</option><option>Engagement</option><option>Haldi / Mehndi</option><option>Birthday</option><option>Other</option></select></label>
+    <label>Event date<input id="f-date" type="date"></label>
+    <label class="full">Expected guests<input id="f-guests" type="number" min="1" max="400" inputmode="numeric" placeholder="Up to 400"></label>
+    <label class="full">Anything else<textarea id="f-msg" placeholder="Catering, decoration, rooms, timing..."></textarea></label>
+    <button class="btn gold full" type="submit">Prepare WhatsApp message</button>
+    <div id="out" role="status"><strong>Your message is ready.</strong><pre id="msg"></pre>
+      <div class="row"><a class="btn wa" id="send" href="#">Send on WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy text</button></div>
+      <p style="margin:10px 0 0;font-size:14px">Or call +91 70849 75432 or +91 96709 50684.</p>
+    </div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© S.K. Marriage Hall, Thakurganj, Lucknow</span>
+  <span>+91 70849 75432 · +91 96709 50684 · Open daily 9 AM – 9 PM</span>
+</div></footer>
+
+<script>
+{
+const ic={
+ ring:'<svg viewBox="0 0 34 34"><circle cx="17" cy="21" r="9" fill="none" stroke="#f4a300" stroke-width="3"/><path d="M12 8l5-4 5 4-5 5z" fill="#6b0f1a"/></svg>',
+ lamp:'<svg viewBox="0 0 34 34"><ellipse cx="17" cy="26" rx="12" ry="4" fill="#b35c00"/><path d="M17 8q7 9 0 16q-7-7 0-16z" fill="#f4a300"/></svg>',
+ flower:'<svg viewBox="0 0 34 34"><g fill="#f4a300"><circle cx="17" cy="9" r="6"/><circle cx="25" cy="17" r="6"/><circle cx="17" cy="25" r="6"/><circle cx="9" cy="17" r="6"/></g><circle cx="17" cy="17" r="5" fill="#6b0f1a"/></svg>',
+ cake:'<svg viewBox="0 0 34 34"><rect x="7" y="16" width="20" height="12" rx="2" fill="#6b0f1a"/><rect x="7" y="16" width="20" height="4" fill="#f4a300"/><path d="M17 7v8" stroke="#6b0f1a" stroke-width="2"/><path d="M17 4q3 3 0 5q-3-2 0-5z" fill="#f4a300"/></svg>',
+ hands:'<svg viewBox="0 0 34 34"><path d="M6 26c4-8 6-14 11-18c5 4 7 10 11 18z" fill="#f4a300"/><path d="M17 8v18" stroke="#6b0f1a" stroke-width="2"/></svg>',
+ bed:'<svg viewBox="0 0 34 34"><rect x="4" y="16" width="26" height="8" rx="2" fill="#6b0f1a"/><rect x="6" y="11" width="9" height="6" rx="2" fill="#f4a300"/><path d="M4 24v5M30 24v5" stroke="#6b0f1a" stroke-width="3"/></svg>'
+};
+const events=[['Wedding','ring'],['Reception','lamp'],['Tilak','hands'],['Engagement','ring'],['Haldi & mehndi','flower'],['Birthday & parties','cake']];
+document.getElementById('events').innerHTML=events.map(([n,i])=>`<div class="ev">${ic[i]}${n}</div>`).join('');
+
+const halls=['Main hall'];
+document.getElementById('hgrid').innerHTML=halls.map(h=>`<div class="hcard"><h3>${h}</h3><dl>
+<dt>Capacity</dt><dd><b style="font-size:22px;color:var(--gold2)">Up to 400 guests</b></dd><dt>Hall type</dt><dd>Non-AC</dd><dt>Starting price</dt><dd><b style="font-size:22px;color:var(--gold2)">₹12,000</b></dd></dl></div>`).join('');
+
+const fic={
+ power:'<svg viewBox="0 0 40 40"><path d="M23 4 9 23h10l-3 13 15-20H21z" fill="#f4a300"/></svg>',
+ rooms:'<svg viewBox="0 0 40 40"><rect x="4" y="19" width="32" height="9" rx="2" fill="#6b0f1a"/><rect x="7" y="13" width="11" height="7" rx="2" fill="#f4a300"/><path d="M4 28v6M36 28v6" stroke="#6b0f1a" stroke-width="3"/></svg>',
+ park:'<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="7" fill="#6b0f1a"/><path d="M15 29V11h7a6 6 0 0 1 0 12h-7" fill="none" stroke="#ffcd4d" stroke-width="4"/></svg>'};
+const fac=[['power','Power backup','Lights and fans stay on through power cuts.'],['rooms','Guest rooms','Rooms for family and guests to rest and get ready.'],['park','Parking','Space for guests\' vehicles at the hall.']];
+document.getElementById('fgrid').innerHTML=fac.map(([i,n,d])=>`<div class="fac">${fic[i]}<div><h3>${n}</h3><p>${d}</p></div></div>`).join('');
+
+const shots=[['stage','Decorated wedding stage'],['hall','Hall with stage and seating'],['dining','Buffet and dining area'],['stage-day','Stage with flower arch'],['lounge','Lounge seating under drapes'],['entrance-decorated','Entrance decorated for a function'],['entrance','Main entrance'],['stage-night','Stage lit up at night']];
+const strip=document.getElementById('strip');
+strip.innerHTML=shots.map(([f,n])=>`<figure><div><img src="img/${f}.jpg" alt="${n}" loading="lazy"></div><figcaption>${n}</figcaption></figure>`).join('');
+let gi=0;const items=()=>strip.querySelectorAll('figure');
+const go=d=>{const f=items();gi=Math.max(0,Math.min(f.length-1,gi+d));strip.scrollTo({left:f[gi].offsetLeft-strip.offsetLeft,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+
+const v=id=>document.getElementById(id).value.trim();
+const form=document.getElementById('book'),out=document.getElementById('out'),msgEl=document.getElementById('msg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!v('f-name')||!v('f-phone')){(v('f-name')?document.getElementById('f-phone'):document.getElementById('f-name')).focus();return}
+  let d=v('f-date');if(d){const[y,m,dd]=d.split('-').map(Number);d=new Date(y,m-1,dd).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
+  const lines=['Namaste, I would like to enquire about booking S.K. Marriage Hall.','Name: '+v('f-name'),'Phone: '+v('f-phone'),'Event: '+v('f-event')];
+  if(d)lines.push('Date: '+d);if(v('f-guests'))lines.push('Guests: '+v('f-guests'));if(v('f-msg'))lines.push('Note: '+v('f-msg'));
+  const text=lines.join('\n');msgEl.textContent=text;
+  document.getElementById('send').href='https://wa.me/917084975432?text='+encodeURIComponent(text);
+  out.style.display='block';out.scrollIntoView({block:'nearest'});
+});
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msgEl.textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select text to copy'}});
+}
+</script>
+</body>
+</html>
